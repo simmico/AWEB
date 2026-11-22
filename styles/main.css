@@ -1540,6 +1540,7 @@ input[type="range"]:focus-visible {
   margin: 18px 0;
   font-size: 1.05rem;
   line-height: 1.7;
+  white-space: pre-line;
   color: var(--accent-champagne-light);
 }
 

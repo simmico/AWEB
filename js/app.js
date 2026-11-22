@@ -900,7 +900,7 @@ function initDeck() {
         <p class="keepsake-back-note">${item.note}</p>
       </div>
       <div class="keepsake-back-footer">
-        <span>Signed, ${SITE_CONFIG.senderName}</span>
+        <span>With love, ${SITE_CONFIG.senderName}</span>
         <span>Tap to flip back</span>
       </div>
     `;

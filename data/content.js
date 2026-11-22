@@ -84,12 +84,12 @@ const BIRTHDAY_HOME = {
   heroTitle: 'Happy Birthday, My Love',
   heroSubtitle:
     'A quiet corner of the internet built just for you, from Cape Town to Johannesburg and every kilometre in between.',
-  letterHeading: 'A Note For Your Birthday',
-  // Replace or expand these paragraphs with your real birthday letter before 23 Nov.
+  letterHeading: 'To the reason behind my smile',
   letterParagraphs: [
-    'Happy birthday, Aqeelah. Building this for you was my favourite way to bridge the 1,400 km between us until you are finally here in a couple of days.',
-    'You spend so much of your life caring for everyone else, staying steady under pressure, and still somehow bringing warmth into every conversation we have. Today is about slowing down and letting yourself be celebrated properly.',
-    'Take your time exploring the rest of the site: there is a puzzle made for us, a stack of my favourite photos and reasons I adore you, and a Daily Jar you can keep coming back to whenever you need a smile or a pick-me-up.',
+    "Wow, look at you, a whole granny now lmao 😂 but that's okay, because I know I wanna grow old with you and this was the start of not just something new, but the foundation of the amazing life we'll have together.",
+    "I know things in your life haven't been the best and you've been through your fair share of bullshit, but I'm sure you must have noticed a lot of that stopped when I came into your life. I say this because when I met you, I told you I would help you grow into the person you always wanted to be and make your life easier on so many levels, and I'm sure now you know I wasn't talking shit lol, and I'm sure you can see the results. The thing with me is I know the energy I bring to the table and what I'm capable of, and I knew you and I? Our energies are a match on a whole new spectrum.",
+    "You've grown so much as a person since I met you and I love that about you. You changed for the better and even managed pulling shit off you didn't think you would or could. From seeing to things yourself and even handling simple things without overthinking, you've become a much smarter, more independent woman, and it brings me to tears to know I got to witness you become this amazing individual right before my eyes.",
+    "I know this is going to be your first birthday that you enjoy thoroughly without worry from anyone, and I also know that for all your birthdays after this, it's only going to get better. Happy birthday my baby, I love you so much and I can't wait to bring the happiness you feel now into the rest of your life. Here's to many more birthdays, here's to forever. I love you ❤️",
   ],
   letterSignOff: 'With love, Rio',
 
@@ -200,10 +200,10 @@ const ABOUT_DECK = [
   {
     id: 1,
     tag: '01 / 10',
-    title: 'Aqeelah Khalifa',
+    title: 'First Impressions',
     photo: 'images/120f4692-1d41-4c31-9989-93276ee4ed7c.jpg',
     alt: 'One of the first photos of Aqeelah',
-    note: 'One of the very first pictures I ever saw of you, and I immediately nicknamed you Aqeelah Khalifa because that was the exact look you were going for here. Safe to say you had my attention straight away.',
+    note: 'One of the very first pictures I ever saw of you, where you called yourself Mia Khalifa. Safe to say you had my attention straight away.',
   },
   {
     id: 2,
@@ -211,7 +211,7 @@ const ABOUT_DECK = [
     title: 'Gym Motivation',
     photo: 'images/34c720b5-bc4f-4019-b184-3f7ceeeff2c0.jpg',
     alt: 'Photo of Aqeelah looking incredible',
-    note: 'Honestly, this was the exact picture that made me realise I needed to stay in shape if I was going to walk next to you. Cracking body, zero effort.',
+    note: 'Honestly, this was the exact picture that made me realise I need to stay in shape if I\'m going to walk next to you. Cracking body, zero effort.',
   },
   {
     id: 3,
@@ -232,10 +232,10 @@ const ABOUT_DECK = [
   {
     id: 5,
     tag: '05 / 10',
-    title: 'Michael Kors',
+    title: "Valentine's Edition",
     photo: 'images/7494611f-e303-4273-96b8-2fdc5007801e.jpg',
-    alt: 'Anime-style portrait of Aqeelah wearing a Michael Kors jersey',
-    note: 'My favourite anime-style version of you wearing the Michael Kors jersey I sent for Valentine\'s Day. Or as Nicki Minaj put it: "Couldn\'t get Michael Kors if you was fuckin\' Michael Kors."',
+    alt: 'Anime-style portrait of Aqeelah wearing her Valentine jersey',
+    note: 'My favourite anime-style version of you wearing the jersey I sent for Valentine\'s Day.\n\nAs Nicki Minaj put it:\n"Couldn\'t get Michael Kors if you was fuckin\' Michael Kors."',
   },
   {
     id: 6,
@@ -243,7 +243,7 @@ const ABOUT_DECK = [
     title: 'Those Pants',
     photo: 'images/abe3d437-3ce6-47ac-a769-0d2805859b5c.jpg',
     alt: 'Aqeelah wearing her signature pants',
-    note: 'You wearing my favourite pants of yours. Your figure, your style, the way you carry yourself: I genuinely love everything about you.',
+    note: 'You wearing my favourite pants of yours. Your figure, your style, the way you carry yourself, I genuinely love everything about you.',
   },
   {
     id: 7,
@@ -251,7 +251,7 @@ const ABOUT_DECK = [
     title: 'My All-Time Favourite',
     photo: 'images/b109163c-bb59-42d2-bcde-b3bdd9c15128.jpg',
     alt: 'Favourite photo of Aqeelah from her Caltex days',
-    note: 'Hands down my favourite photo of you, even though it came from those early Caltex days you hated so much. Proof that even during your worst days, you still shine.',
+    note: 'Hands down my favourite photo of you, even though it\'s from those early Caltex days you hated so much. Proof that even during your worst days, you still shine.',
   },
   {
     id: 8,
@@ -259,7 +259,7 @@ const ABOUT_DECK = [
     title: 'Golden Hour',
     photo: 'images/b182edf3-1be5-4fd8-9636-db164d867835.jpg',
     alt: 'Photo of Aqeelah showing off her style effortlessly',
-    note: 'One of my favourite shots of you showing off your style and figure like it is nothing at all. Effortlessly amazing, every single time.',
+    note: 'One of my favourite shots of you showing off your style and figure like it\'s nothing at all. Effortlessly amazing, every single time.',
   },
   {
     id: 9,
@@ -267,7 +267,7 @@ const ABOUT_DECK = [
     title: 'Sitting Pretty',
     photo: 'images/f4df0e73-850a-4383-a282-c10a8fcf52d3.jpg',
     alt: 'Photo of Aqeelah sitting down',
-    note: 'Same effortless energy as the last one, just sitting down and somehow looking even more stunning. You really do not know how to take a bad picture.',
+    note: 'Same effortless energy as the last one, just sitting down and somehow looking even more stunning. You really don\'t know how to take a bad picture.',
   },
   {
     id: 10,
@@ -275,7 +275,7 @@ const ABOUT_DECK = [
     title: 'Next Up: Us',
     photo: 'images/f9f1790d-401b-49b0-b083-7c6ede9fff0f.jpg',
     alt: 'Selfie of Aqeelah',
-    note: 'Just you in this selfie for now, since we have not had our turn in front of the camera yet. Soon I will be right next to you in these pictures, and our own photos are going straight onto this website.',
+    note: 'Just you in this selfie for now, since we haven\'t had our turn in front of the camera yet. Soon I\'ll be right next to you in these pictures, and our own photos are going straight onto this website.',
   },
 ];
 
