@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Out of Your Head, Into Your Element</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Backgrounds & Surfaces */
+      --bg-cream: #FAF6F5;
+      --surface-white: #FFFFFF;
+      --surface-blush-soft: #F5E6E8;
+      --surface-blush-deep: #EED4D8;
+      --bg-espresso: #2B2123;
+
+      /* Brand Accents */
+      --accent-rose: #C87D87;
+      --accent-rose-deep: #A65E68;
+      --accent-rose-light: #E4B5BC;
+      --accent-champagne: #B89278;
+      --accent-champagne-light: #EFE5DE;
+
+      /* Text & Borders */
+      --text-main: #2B2123;
+      --text-muted: #6E5A5D;
+      --text-soft: #9A8488;
+      --border-warm: #EADCD9;
+      --border-rose: #DFBFC4;
+
+      /* Elevation */
+      --shadow-soft: 0 10px 30px rgba(43, 33, 35, 0.05);
+      --shadow-hover: 0 16px 40px rgba(200, 125, 135, 0.14);
+
+      /* Radii */
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(245, 230, 232, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 100% 6%, rgba(239, 229, 222, 0.75) 0%, transparent 45%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(234, 220, 217, 0.5);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-champagne));
+      transition: width 0.1s linear;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 246, 245, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+      background-color: rgba(245, 230, 232, 0.45);
+    }
+
+    .nav-tab.active {
+      color: var(--accent-rose-deep);
+      background-color: var(--surface-blush-soft);
+      border-bottom-color: var(--accent-rose);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Typography */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-variant-numeric: lining-nums;
+      letter-spacing: -0.015em;
+      margin-top: 0;
+    }
+
+    .num {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: inherit;
+    }
+
+    .emoji {
+      font-style: normal;
+      font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      font-size: 0.92em;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: -0.08em;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-copy {
+      line-height: 1.75;
+      max-inline-size: 64ch;
+      color: var(--text-main);
+    }
+
+    /* Badges & Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--surface-blush-soft);
+      color: var(--accent-rose-deep);
+      border: 1px solid var(--border-rose);
+    }
+
+    .pill-dark {
+      background: rgba(228, 181, 188, 0.14);
+      color: var(--accent-rose-light);
+      border: 1px solid rgba(228, 181, 188, 0.3);
+    }
+
+    .pill-champagne {
+      background: var(--accent-champagne-light);
+      color: #7D5D47;
+      border: 1px solid #DFCDBE;
+    }
+
+    /* Hero Block */
+    .hero {
+      background: var(--bg-espresso);
+      color: var(--bg-cream);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px 36px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(200, 125, 135, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 10% 100%, rgba(184, 146, 120, 0.18) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 16px 0 12px;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--accent-rose-light);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .hero-caption {
+      font-size: 0.85rem;
+      color: var(--accent-champagne-light);
+      opacity: 0.85;
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 10px 0 6px;
+      color: var(--text-main);
+    }
+
+    .section-intro {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-inline-size: 62ch;
+    }
+
+    /* Wiring Cards Grid */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wiring-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wiring-item:hover {
+      border-color: var(--border-rose);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .wiring-item h3 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 10px 0 8px;
+      color: var(--text-main);
+    }
+
+    /* Rio's Take Callout Box */
+    .rio-box {
+      background: var(--surface-blush-soft);
+      border: 1px solid var(--border-rose);
+      border-left: 4px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .rio-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-rose-deep);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .rio-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rio-list li {
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Interactive Accordion / Flip Cards */
+    .controls-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .btn-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose);
+      background: var(--surface-blush-soft);
+      color: var(--accent-rose-deep);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--surface-blush-deep);
+    }
+
+    details.flip-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    details.flip-card[open] {
+      border-color: var(--border-rose);
+      box-shadow: var(--shadow-hover);
+    }
+
+    details.flip-card summary {
+      list-style: none;
+      cursor: pointer;
+      min-height: 64px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-cream);
+      transition: background-color 0.2s ease;
+    }
+
+    details.flip-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.flip-card summary:hover {
+      background: var(--surface-blush-soft);
+    }
+
+    .flip-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .flip-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-rose-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .flip-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .chevron {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-white);
+      border: 1px solid var(--border-warm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-rose-deep);
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    details.flip-card[open] .chevron {
+      transform: rotate(180deg);
+      background: var(--surface-blush-soft);
+      border-color: var(--border-rose);
+    }
+
+    .flip-body {
+      padding: 20px;
+      border-top: 1px solid var(--border-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mapping-block {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .mini-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Plans & Team Callout */
+    .champagne-callout {
+      background: var(--accent-champagne-light);
+      border: 1px solid #DFCDBE;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .champagne-callout h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .synergy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .synergy-tile {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .synergy-tile h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--accent-rose-deep);
+    }
+
+    .synergy-tile p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Interactive Timeline */
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .phase-btn {
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-warm);
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .phase-btn:hover {
+      background: var(--surface-blush-soft);
+      color: var(--text-main);
+    }
+
+    .phase-btn.active {
+      background: var(--surface-blush-soft);
+      color: var(--accent-rose-deep);
+      border-color: var(--border-rose);
+      border-bottom-color: var(--accent-rose);
+    }
+
+    .peak-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-champagne);
+      display: inline-block;
+    }
+
+    .phase-panel {
+      display: none;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .phase-panel.active,
+    .timeline-all .phase-panel {
+      display: block;
+    }
+
+    .timeline-all .phase-panel + .phase-panel {
+      margin-top: 14px;
+    }
+
+    .phase-panel.is-peak {
+      border-color: var(--accent-champagne);
+      background: linear-gradient(180deg, #FFFDFB 0%, var(--accent-champagne-light) 100%);
+    }
+
+    .phase-panel h3 {
+      font-size: 1.55rem;
+      margin: 10px 0 10px;
+      color: var(--text-main);
+    }
+
+    /* Closing Keepsake Card */
+    .closing-card {
+      background: var(--bg-espresso);
+      color: var(--bg-cream);
+      border-radius: var(--radius-lg);
+      padding: 36px 26px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 90%, rgba(200, 125, 135, 0.22) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 1;
+      max-inline-size: 62ch;
+    }
+
+    .closing-card h2 {
+      font-size: clamp(1.85rem, 4.5vw, 2.35rem);
+      color: #FFFFFF;
+      margin: 12px 0 16px;
+    }
+
+    .closing-card p {
+      color: rgba(250, 246, 245, 0.92);
+      line-height: 1.75;
+    }
+
+    .signoff {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--accent-rose-light);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media (min-width: 640px) {
+      .hero { padding: 52px 42px 46px; }
+      .card { padding: 38px 36px; }
+      .closing-card { padding: 44px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Guide sections">
+      <a class="nav-tab active" href="#start">Start</a>
+      <a class="nav-tab" href="#wiring">Your Wiring</a>
+      <a class="nav-tab" href="#flips">The Flips</a>
+      <a class="nav-tab" href="#plans">Our Plans</a>
+      <a class="nav-tab" href="#timeline">Timeline</a>
+      <a class="nav-tab" href="#note">Note</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="start">
+      <div class="hero-content">
+        <span class="pill pill-dark">Personal Playbook</span>
+        <h1>Out of Your Head, Into Your Element</h1>
+        <p class="hero-sub">Your wiring, our plans, and what's coming next.</p>
+        <p class="hero-caption">Read straight through at your own pace, or tap any section above to jump back in whenever you want.</p>
+      </div>
+    </section>
+
+    <!-- Section 1: Opening -->
+    <section class="card" aria-labelledby="sec-intro">
+      <div class="section-header">
+        <span class="pill">Before You Read</span>
+        <h2 id="sec-intro">Why I Put This Together (And Why I Told You Not to Apply for a Job)</h2>
+      </div>
+      <div class="letter-copy">
+        <p>Hey my love. Before your brain jumps to conclusions, relax <span class="emoji" aria-hidden="true">😂</span> This isn't a lecture, it isn't a rigid schedule, and I'm definitely not trying to control what you do. I'm writing this out properly because I know what's been sitting heavy on your mind lately, and I want you to see the full picture clearly instead of feeling stuck in limbo. <em>(And as always, challenge me on anything in here if you disagree. I genuinely encourage it <span class="emoji" aria-hidden="true">😌</span>)</em></p>
+        <p>I completely get why you've been feeling that urge to start applying for jobs right now. When you don't have your own salary coming in, feeling like you're relying on other people for cash grates on your soul. You've got real pride, you hate owing anyone anything, and you want to stand on your own two feet. That instinct isn't a flaw at all, it's actually one of the things I respect most about you.</p>
+        <p>The only reason I told you I don't think you should go apply for a traditional job right now isn't because I want you sitting around doing nothing. It's because I genuinely don't believe you're meant to be working <em>for</em> someone else, especially right now. If you panic-apply to a regular <span class="num">9</span> to <span class="num">5</span> or jump back into another rigid hierarchy just to escape short-term discomfort, you're going to trade one cage for another. It'll drain the exact energy, clarity, and fire you need for what you're actually supposed to be building.</p>
+        <p>So I did two things for you here. First, I used the astrology mapping system to lay out your exact strengths, your real friction points, and how the next stretch of timing actually unfolds for both of us, all in plain English without drowning you in confusing terms. Second, I paired all of that with what I think based on actually knowing you, plus full transparency on my real-world plans and where you fit into my life, so you can breathe properly and know we're going to be more than okay.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Your Wiring -->
+    <section class="card" id="wiring" aria-labelledby="sec-wiring">
+      <div class="section-header">
+        <span class="pill">Your Blueprint</span>
+        <h2 id="sec-wiring">How You're Actually Wired (Why Working <em>For</em> Someone Else Always Drains You)</h2>
+      </div>
+
+      <div class="stack">
+        <article class="wiring-item">
+          <span class="pill pill-champagne">Malavya + Ruchaka</span>
+          <h3>Velvet Over Steel</h3>
+          <p>According to the mapping, your chart has one of the rarest high-horsepower leadership combinations you can get: two major "great person" placements (<em>Malavya</em> and <em>Ruchaka</em> combinations) firing at the same time. On the outside, your Libra Ascendant and strong Venus give you natural poise, warmth, magnetic presence, and an effortless eye for quality and aesthetics. Underneath that, your Exalted Mars in Capricorn gives you pure steel in your spine, courage, drive, and zero tolerance for sloppiness or nonsense.</p>
+          <p>From actually knowing you, I see how this plays out at work constantly. Most people have either charm with no backbone, or backbone with no charm. You've got both. The real reason you end up clashing with people in traditional workplaces is because you're genuinely more competent than the people around you, and that triggers jealousy fast. On top of that, having to work alongside lazy people who cut corners and slack off genuinely irks you because your own standards are so much higher. You aren't built to shrink yourself just to make average people comfortable.</p>
+        </article>
+
+        <article class="wiring-item">
+          <span class="pill pill-champagne">Shatabhisha Moon</span>
+          <h3>The "100 Healers" Diagnostic Mind</h3>
+          <p>According to the mapping, your Moon sits in Aquarius in a placement called <em>Shatabhisha</em> (literally "the <span class="num">100</span> healers"), and it's also the ruler of your career house. It's heavily stabilised by both Jupiter and Saturn at the same time. In plain English, that gives you a sharp, diagnostic, fiercely independent mind with the built-in potential to stay cool and surgical when pressure spikes.</p>
+          <p>What's crazy is seeing you actually unlock that "keeping a cool head under fire" side recently after I showed you how to handle intense situations without letting them rattle you. Once that switch clicks on for you, you're terrifyingly composed. At the same time, you keep a very private emotional core, hate shallow small talk, and suffocate whenever someone tries to micromanage you.</p>
+        </article>
+
+        <article class="wiring-item">
+          <span class="pill pill-champagne">Scorpio Dhana Yoga + Double Scorpio</span>
+          <h3>The X-Ray BS Detector &amp; Ownership DNA</h3>
+          <p>According to the mapping, your house of speech, values, and money sits in Scorpio with both the Sun and Mercury locked inside it, forming a classic wealth combination (<em>Dhana Yoga</em>) where your voice, your standards, and your network convert directly into income. On top of that, your career and inner-maturity charts are <em>both</em> Scorpio. In plain English, you've got an X-ray BS detector. You read people's real motives within minutes, you hate fake politeness, and you're wired for <strong>ownership and transformation</strong>, not playing small for a capped salary.</p>
+        </article>
+
+        <article class="wiring-item">
+          <span class="pill pill-champagne">Unconventional Vision</span>
+          <h3>The Outsider Talent Radar</h3>
+          <p>Finally, according to the mapping, your house of fortune and vision holds an unconventional Jupiter and Rahu pairing (<em>Guru-Chandal</em>) that shifts straight into your career sector. People sometimes misunderstand that placement as "trouble with authority," and yeah, it <em>does</em> make you allergic to <em>"that's just how it's done"</em> dogma. What it actually gives you is an unfair <strong>outsider talent radar</strong>. You spot raw capability, broken systems, and high-value opportunities that strict rule-followers walk right past.</p>
+        </article>
+      </div>
+
+      <div class="rio-box">
+        <span class="rio-label">Here's what I think based on what I know and see about how to leverage all of this</span>
+        <ul class="rio-list">
+          <li><strong>Play on your in-person presence:</strong> Your Venus receives one of the tightest, cleanest blessings from Jupiter in your whole chart. When you walk into a room face-to-face, people don't just find you attractive or charming, they instinctively <em>respect</em> you and trust your judgment. Ten minutes in person beats fifty cold messages every single time.</li>
+          <li><strong>Treat your high standards as a weapon, not a flaw:</strong> Never let anyone make you feel "too picky." Your eye for visual quality, cleanliness, and excellence is literally what people pay top money for.</li>
+          <li><strong>Keep digging and questioning everything:</strong> I've watched you become so much sharper and more independent over the past year. You don't take things at face value anymore, you ask real questions, you dig beneath the surface, and you learn fast. Lean into that curiosity hard.</li>
+          <li><strong>Work in autonomous sprints, not cages:</strong> You're built to lock onto a clear target, execute hard in focused bursts on your own terms, and then breathe. You'll never thrive inside a rigid <span class="num">9</span> to <span class="num">5</span> checklist.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: Friction Flips -->
+    <section class="card" id="flips" aria-labelledby="sec-flips">
+      <div class="section-header">
+        <span class="pill">Turning Friction Into Leverage</span>
+        <h2 id="sec-flips">Your Friction Points (And How to Flip Every Single One)</h2>
+        <p class="section-intro">Every powerful chart has friction points, and right now you've been feeling the sharpest ones at the same time. Tap any card below to see what's happening underneath and how to redirect it.</p>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="btn-pill" id="toggleAllFlips">Expand all cards</button>
+      </div>
+
+      <div class="stack">
+        <details class="flip-card" open>
+          <summary>
+            <div class="flip-title-wrap">
+              <span class="flip-sub">Flip 01 • Channeling Fire Outward</span>
+              <span class="flip-title">Home &amp; Environment Pressure</span>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="flip-body">
+            <div class="mapping-block">
+              <span class="mini-label">According to the mapping</span>
+              <p>You have Exalted Mars sitting directly in your <span class="num">4</span>th house (home, family, domestic peace), which means home has always been a high-heat, boundary-testing space for you. Right now in early December, a major <span class="num">18</span>-month transit (Rahu) is moving straight onto that exact placement. In plain English, <strong>your tolerance for domestic noise, micromanagement, and feeling controlled at home is dropping to zero.</strong></p>
+            </div>
+            <div class="rio-box" style="margin-top:0;">
+              <span class="rio-label">Here's what I think based on what I know and see</span>
+              <p>Don't look at that restlessness as something wrong with you. That Mars fire is literally cosmic fuel pushing you to build your own independence and your own sanctuary. The flip is simple: stop burning that high-grade energy debating petty stuff inside the house, and aim every ounce of it <em>outward</em> into building your own freedom.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="flip-card">
+          <summary>
+            <div class="flip-title-wrap">
+              <span class="flip-sub">Flip 02 • Turning Pride Into Selectivity</span>
+              <span class="flip-title">The "Panic-Apply" Urge</span>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="flip-body">
+            <div class="mapping-block">
+              <span class="mini-label">According to the mapping</span>
+              <p>When your Exalted Mars and Aquarius Moon feel dependent on anyone else, your instinct is to grab the fastest exit just to feel self-sufficient again.</p>
+            </div>
+            <div class="rio-box" style="margin-top:0;">
+              <span class="rio-label">Here's what I think based on what I know and see</span>
+              <p>That pride is a superpower <em>only</em> when you don't let impatience make you settle. Taking a survival job under another boss just to relieve short-term discomfort puts you right back in the exact environment that drains you. Flip that restless drive into <strong>fierce selectivity</strong>: stay focused on sharpening your own edge, mapping out what <em>you</em> actually want to own, and refusing to trade your time for peanuts just because the in-between feels uncomfortable.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="flip-card">
+          <summary>
+            <div class="flip-title-wrap">
+              <span class="flip-sub">Flip 03 • Velvet in the Room, Steel on Paper</span>
+              <span class="flip-title">Sharp Bluntness When Provoked</span>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="flip-body">
+            <div class="mapping-block">
+              <span class="mini-label">According to the mapping</span>
+              <p>Because your Scorpio speech and Mercury sit close to the Sun and get tested by Saturn, when someone disrespects you, gets jealous of your competence, or slacks off around you, your mind spots their weak spot instantly and wants to slice straight through them. In rigid workplaces, thin-skinned people twist that honesty against you and try to pin "attitude" on you.</p>
+            </div>
+            <div class="rio-box" style="margin-top:0;">
+              <span class="rio-label">Here's what I think based on what I know and see</span>
+              <p>Keep your natural Libra poise face-to-face so nobody can ever weaponise your tone against you, and put that ruthless Scorpio clarity into your <strong>standards, your boundaries, and written agreements</strong>. Calm delivery in the room, non-negotiable standards on paper: nobody can beat that combo.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="flip-card">
+          <summary>
+            <div class="flip-title-wrap">
+              <span class="flip-sub">Flip 04 • Proven by Your Own Life</span>
+              <span class="flip-title">The Bounce-Back Pattern</span>
+            </div>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="flip-body">
+            <div class="mapping-block">
+              <span class="mini-label">According to the mapping</span>
+              <p>Your stars are heavily inclined to clearing out what's draining you and bouncing you back into something way bigger and better (your Double Scorpio charts, your clean cut-off placement in your <span class="num">3</span>rd house, and your Jupiter sitting in <em>Punarvasu</em>, literally "the return of the light"). You don't even have to take my word for it, you literally saw it happen in real life when you broke up with Liam and then found me. <strong>Likewise, the exact same bounce-back pattern is about to play out again after leaving your job</strong>, clearing out a draining, jealous setup so something way better takes its place.</p>
+            </div>
+            <div class="rio-box" style="margin-top:0;">
+              <span class="rio-label">Here's what I think based on what I know and see (the flip)</span>
+              <p>The one trap with this wiring is tolerating a draining situation or person for too long until it forces a sudden blow-up. Now that you <em>know</em> you're built to bounce back stronger every time, you don't have to wait for a crisis to make a move. The second you see that a setup, environment, or person is beneath your standards, you can make that clean cut <em>early</em> on your own terms.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Section 4: Our Plans -->
+    <section class="card" id="plans" aria-labelledby="sec-plans">
+      <div class="section-header">
+        <span class="pill">Cards on the Table</span>
+        <h2 id="sec-plans">Where You Fit Into My Plans (And Why We're Going to Be More Than Fine)</h2>
+      </div>
+
+      <div class="letter-copy">
+        <p>I don't want you sitting there worrying about money, feeling like you're floating without a safety net, or wondering where you actually fit into my future. So I'm going to lay my cards completely on the table for you.</p>
+        <p>First, the bank case I've been fighting (the NFO matter): once it resolves, they're liable to pay me <strong>a considerable amount</strong>. My plan for that money isn't to sit on it by myself in Joburg. I'm going to use it to <strong>kickstart our life together</strong>, come down to Cape Town to be closer to you, and start my life afresh properly with you by my side.</p>
+      </div>
+
+      <div class="champagne-callout">
+        <h3>Team, Not Dependency</h3>
+        <p>Now pause right there, because I already know what your proud, independent brain is about to say <span class="emoji" aria-hidden="true">😂</span> I know you might feel weird or bad hearing that, and I need you to hear me clearly on this: <strong>this is NOT about you relying on me.</strong> You aren't a charity case and I'm not trying to make you dependent on me. The whole point is that <strong>we both need to get on our feet and get our shit together, together.</strong> I'm investing my time, my energy, and my resources into <em>us</em>, so we can build the foundation we both need to get where we're going. That's what a real team does.</p>
+      </div>
+
+      <div class="letter-copy">
+        <p>Second, let's talk about our baby: <strong>ABE</strong>. I'm not bringing it up to put pressure on you or give you homework today, so don't stress about timelines. I'm bringing it up because I want you to see the bigger picture of what we're actually building. ABE isn't going to cost us money to get off the ground because I'm building the entire tech and framework myself. And I genuinely believe ABE is going to work and become <strong>one of the most important things in our lives</strong>.</p>
+        <p>And this isn't just me being blindly optimistic, <strong>the astrology mapping backs ABE and us as co-founders down to the exact degrees:</strong></p>
+      </div>
+
+      <div class="synergy-grid">
+        <div class="synergy-tile">
+          <h4>Zero Clashing Lanes</h4>
+          <p>My chart is wired for backend architecture, code, security, forensic auditing, and systems. Yours is wired for face-to-face closing, spotting high-skill talent, strict aesthetic standards, and owning a brand. We literally complete each other's weak spots.</p>
+        </div>
+        <div class="synergy-tile">
+          <h4>Rare Business Lock</h4>
+          <p>Your vision and expansion planets sit directly on top of my <strong>10th house of career</strong>, while my execution and drive planets sit directly on top of your <strong>11th house of income and scale</strong>. Your vision elevates my career, and my execution scales your income.</p>
+        </div>
+        <div class="synergy-tile">
+          <h4>Same Peak Window</h4>
+          <p>Both of our charts hit our biggest growth and launch transit of the decade <strong>at the exact same time</strong> in early to mid <span class="num">2027</span>.</p>
+        </div>
+      </div>
+
+      <div class="letter-copy">
+        <p>When you zoom out and look at all of that together (the bank payout kickstarting our move and fresh start, ABE costing nothing to build while matching both our charts cleanly, and us building our lives side by side in Cape Town), you can see <em>why</em> I told you not to panic and sign your life away to a boss right now. You don't need a survival cage when we're literally laying the groundwork for something we actually own.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: Timeline -->
+    <section class="card" id="timeline" aria-labelledby="sec-timeline">
+      <div class="section-header">
+        <span class="pill">Riding the Waves Together</span>
+        <h2 id="sec-timeline">The Mapped Timeline</h2>
+        <p class="section-intro">According to the mapping, you didn't just have "random bad luck" at the end of October. You hit a textbook short-term pressure squeeze. Tap each phase below to see the exact waves unfolding ahead.</p>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="btn-pill" id="toggleTimelineView">Show all phases together</button>
+      </div>
+
+      <div class="timeline-tabs" id="timelineTabs" role="tablist" aria-label="Timeline phases">
+        <button type="button" class="phase-btn active" role="tab" aria-selected="true" data-phase="p1">6 to 11 Dec 2026</button>
+        <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="p2">Mid-Dec to Early Mar</button>
+        <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="p3"><span class="peak-dot" aria-hidden="true"></span>Mar to Jun 2027</button>
+        <button type="button" class="phase-btn" role="tab" aria-selected="false" data-phase="p4">Jul 2027 to 2028+</button>
+      </div>
+
+      <div id="timelineContainer">
+        <article class="phase-panel active" data-panel="p1">
+          <span class="pill">6 to 11 December 2026</span>
+          <h3>The Fog Clears</h3>
+          <p>According to the mapping, on <strong class="num">6 December</strong>, Rahu finally moves off your Aquarius Moon, ending <span class="num">18</span> months of mental static and emotional fog. Five days later, on <strong class="num">11 December</strong>, Saturn turns direct in your work sector, untangling the institutional drag from late October.</p>
+          <div class="rio-box">
+            <span class="rio-label">What I think of the mappings</span>
+            <p>Don't force massive career decisions over the next week or two while the dust is literally clearing. Let your head settle properly first.</p>
+          </div>
+        </article>
+
+        <article class="phase-panel" data-panel="p2">
+          <span class="pill">Mid-December 2026 to Early March 2027</span>
+          <h3>Quiet Momentum &amp; Private Prep</h3>
+          <p>According to the mapping, your mental clarity snaps back fast here, and because Rahu moves into your home sector (Capricorn), your urge for your own space and independence gets <em>much</em> stronger. For me, my new <span class="num">19</span>-year Saturn building cycle officially starts on <strong class="num">31 December 2026</strong>, which is all about laying rock-solid, long-term foundations. One key heads-up from the mapping: <strong class="num">February 2027</strong> has a natural slowdown and review pocket (Mercury and Mars both retrograde), so it's strictly a stretch for quiet tinkering, refining, and private testing rather than rushing anything public.</p>
+          <div class="rio-box">
+            <span class="rio-label">What I think of the mappings</span>
+            <p>This is our zero-pressure building stretch. You get back into your element at your own pace, we casually brainstorm and prep behind the scenes, and I lock down the tech and my move without rushing anything prematurely in February.</p>
+          </div>
+        </article>
+
+        <article class="phase-panel is-peak" data-panel="p3">
+          <span class="pill pill-champagne">March to June 2027 • Joint Peak</span>
+          <h3>Our Decade-High Joint Peak</h3>
+          <p>According to the mapping, between <strong>late January and late June <span class="num">2027</span></strong>, Exalted Jupiter moves directly through your <strong>10th house of career and public standing</strong> (overlapping cleanly with your strongest career sub-period from <strong>March to July <span class="num">2027</span></strong>). At the <em>exact same time</em>, that same Exalted Jupiter sits in my <strong>11th house of income, gains, and scale</strong>. On top of that, Jupiter casts a direct protective gaze straight onto your home sector, buffering any family friction.</p>
+          <div class="rio-box">
+            <span class="rio-label">What I think of the mappings</span>
+            <p>This is the wave where everything we quietly prepped beforehand catches fire fast. Your visibility, confidence, and public momentum hit a decade high right alongside my income and scaling window.</p>
+          </div>
+        </article>
+
+        <article class="phase-panel" data-panel="p4">
+          <span class="pill">July 2027 to 2028 &amp; Beyond</span>
+          <h3>Locking It In &amp; Harvesting</h3>
+          <p>According to the mapping, the second half of <span class="num">2027</span> shifts both of us into high-discipline consolidation (turning early traction into formal contracts, clean systems, and real structure), followed by <strong>January to May <span class="num">2028</span></strong>, where both of our charts hit prime wealth and commercial expansion sub-periods together. And way further down the road, in <strong>late <span class="num">2033</span></strong>, you enter your powerhouse <span class="num">19</span>-year <em>Yogakaraka</em> Saturn era (your ultimate ownership and authority cycle) within two months of me entering my golden <em>Saturn-Venus</em> prosperity window. Our timelines literally run in lockstep.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 6: Closing -->
+    <section class="closing-card" id="note" aria-labelledby="sec-note">
+      <div class="closing-inner">
+        <span class="pill pill-dark">One Last Thing</span>
+        <h2 id="sec-note">Not a Coincidence</h2>
+        <p>Remember how I told you way back around the time we first met that this was a good idea, and that things were going to be great by the end of the year and early next year? Look at where we are right now. It can't be a coincidence that we're literally already seeing those slight shifts happening in real life, and the mappings point to the exact same timeline down to the month.</p>
+        <p>You don't have to panic, you don't have to settle for a job that drains your soul just to prove you can stand on your own, and you don't have to figure any of this out alone anymore. We're stepping into this next chapter together, as a team, and I'm right here in your corner through every single bit of it.</p>
+        <p class="signoff">Always yours, my beautiful Queen <span class="emoji" aria-hidden="true">🥺❤️🫶🏽</span></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Reading progress bar
+    const progressFill = document.getElementById('progressFill');
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressFill.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Active sticky nav tab on scroll (horizontal nav scroll ONLY, never vertical page scroll)
+    const navInner = document.querySelector('.nav-inner');
+    const navTabs = Array.from(document.querySelectorAll('.nav-tab'));
+    const sections = navTabs.map(tab => document.querySelector(tab.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navTabs.forEach(tab => {
+            const isMatch = tab.getAttribute('href') === id;
+            tab.classList.toggle('active', isMatch);
+            if (isMatch && navInner) {
+              const targetLeft = tab.offsetLeft - (navInner.clientWidth / 2) + (tab.clientWidth / 2);
+              navInner.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+
+    // Expand / collapse all flip cards
+    const toggleAllBtn = document.getElementById('toggleAllFlips');
+    const flipCards = Array.from(document.querySelectorAll('details.flip-card'));
+    const syncFlipButton = () => {
+      const allOpen = flipCards.every(card => card.open);
+      toggleAllBtn.textContent = allOpen ? 'Collapse all cards' : 'Expand all cards';
+    };
+    toggleAllBtn.addEventListener('click', () => {
+      const allOpen = flipCards.every(card => card.open);
+      flipCards.forEach(card => { card.open = !allOpen; });
+      syncFlipButton();
+    });
+    flipCards.forEach(card => card.addEventListener('toggle', syncFlipButton));
+
+    // Interactive timeline tabs + show all toggle
+    const phaseBtns = Array.from(document.querySelectorAll('.phase-btn'));
+    const phasePanels = Array.from(document.querySelectorAll('.phase-panel'));
+    const timelineTabs = document.getElementById('timelineTabs');
+    const timelineContainer = document.getElementById('timelineContainer');
+    const toggleTimelineBtn = document.getElementById('toggleTimelineView');
+    let showAllPhases = false;
+
+    phaseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.phase;
+        phaseBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        phasePanels.forEach(p => {
+          p.classList.toggle('active', p.dataset.panel === target);
+        });
+      });
+    });
+
+    toggleTimelineBtn.addEventListener('click', () => {
+      showAllPhases = !showAllPhases;
+      timelineContainer.classList.toggle('timeline-all', showAllPhases);
+      timelineTabs.style.display = showAllPhases ? 'none' : 'flex';
+      toggleTimelineBtn.textContent = showAllPhases ? 'Switch back to phase tabs' : 'Show all phases together';
+    });
+  </script>
+</body>
+</html>
